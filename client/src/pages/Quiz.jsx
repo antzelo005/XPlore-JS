@@ -42,8 +42,20 @@ export default function Quiz() {
     event.preventDefault();
     setError('');
     try {
-      await submitUnitQuiz(id, answers, token);
-      navigate('/dashboard');
+      const submission = await submitUnitQuiz(id, answers, token);
+      const percent = Math.round((submission.score / Math.max(submission.max_score, 1)) * 100);
+      navigate('/dashboard', {
+        state: {
+          quizResult: {
+            type: 'unit',
+            unitTitle: unit?.title || 'this unit',
+            passed: submission.passed,
+            score: submission.score,
+            maxScore: submission.max_score,
+            percent
+          }
+        }
+      });
     } catch (err) {
       setError(err.message);
     }

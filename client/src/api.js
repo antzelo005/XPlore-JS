@@ -49,11 +49,11 @@ export async function fetchReviewQuiz(token) {
   return request('/units/review-quiz', { headers: { Authorization: `Bearer ${token}` } });
 }
 
-export async function submitReviewQuiz(answers, token) {
+export async function submitReviewQuiz(answers, questionIds, token) {
   return request('/units/review-quiz/submit', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-    body: JSON.stringify({ answers })
+    body: JSON.stringify({ answers, questionIds })
   });
 }
 

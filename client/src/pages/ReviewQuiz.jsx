@@ -39,8 +39,19 @@ export default function ReviewQuiz() {
     event.preventDefault();
     setError('');
     try {
-      await submitReviewQuiz(answers, token);
-      navigate('/dashboard');
+      const submission = await submitReviewQuiz(answers, questions.map((question) => question.id), token);
+      const percent = Math.round((submission.score / Math.max(submission.max_score, 1)) * 100);
+      navigate('/dashboard', {
+        state: {
+          quizResult: {
+            type: 'review',
+            passed: submission.passed,
+            score: submission.score,
+            maxScore: submission.max_score,
+            percent
+          }
+        }
+      });
     } catch (err) {
       setError(err.message);
     }

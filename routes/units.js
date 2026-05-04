@@ -60,7 +60,7 @@ router.get('/', authorize, async (req, res, next) => {
 router.get('/review-quiz', authorize, async (req, res, next) => {
   try {
     const reviewResult = await pool.query(
-      'SELECT id, question, options FROM quiz_questions WHERE is_review = true ORDER BY id LIMIT 6'
+      'SELECT id, question, options FROM quiz_questions WHERE is_review = true ORDER BY RANDOM() LIMIT 6'
     );
     res.json({ questions: reviewResult.rows });
   } catch (error) {
@@ -70,13 +70,22 @@ router.get('/review-quiz', authorize, async (req, res, next) => {
 
 router.post('/review-quiz/submit', authorize, async (req, res, next) => {
   try {
-    const { answers } = req.body;
-    if (!Array.isArray(answers)) {
-      return res.status(400).json({ error: 'Answers must be an array' });
+    const { answers, questionIds } = req.body;
+    if (!Array.isArray(answers) || !Array.isArray(questionIds) || answers.length !== questionIds.length) {
+      return res.status(400).json({ error: 'Answers and questionIds must be matching arrays' });
     }
 
-    const reviewResult = await pool.query('SELECT id, question, options, correct_index FROM quiz_questions WHERE is_review = true ORDER BY id LIMIT 6');
-    const questions = reviewResult.rows;
+    const reviewResult = await pool.query(
+      'SELECT id, question, options, correct_index, explanation FROM quiz_questions WHERE is_review = true AND id = ANY($1::int[])',
+      [questionIds]
+    );
+
+    const questionMap = new Map(reviewResult.rows.map((question) => [question.id, question]));
+    const questions = questionIds.map((id) => questionMap.get(id)).filter(Boolean);
+
+    if (questions.length !== questionIds.length) {
+      return res.status(400).json({ error: 'Some review quiz questions could not be matched' });
+    }
     let score = 0;
     const detail = questions.map((question, index) => {
       const selected = answers[index];
