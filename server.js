@@ -21,7 +21,7 @@ app.use('/api/progress', progressRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 
 app.get('/', (req, res) => {
-  res.json({ status: 'ok', message: 'EkpLog JavaScript Learning API' });
+  res.json({ status: 'ok', message: 'XPlore JS API' });
 });
 
 app.use((err, req, res, next) => {

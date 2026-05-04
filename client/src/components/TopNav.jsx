@@ -16,7 +16,7 @@ export default function TopNav() {
 
   return (
     <nav className="top-nav">
-      <Link to={token ? '/dashboard' : '/login'} className="brand">EkpLog JS</Link>
+      <Link to={token ? '/dashboard' : '/login'} className="brand">XPlore JS</Link>
       {isDashboard ? (
         <div className="top-nav-section-tabs" role="tablist" aria-label="Dashboard sections">
           <button
