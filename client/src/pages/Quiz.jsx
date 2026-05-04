@@ -9,7 +9,6 @@ export default function Quiz() {
   const token = getToken();
   const [questions, setQuestions] = useState([]);
   const [answers, setAnswers] = useState([]);
-  const [result, setResult] = useState(null);
   const [unit, setUnit] = useState(null);
   const [error, setError] = useState('');
 
@@ -43,8 +42,8 @@ export default function Quiz() {
     event.preventDefault();
     setError('');
     try {
-      const submission = await submitUnitQuiz(id, answers, token);
-      setResult(submission);
+      await submitUnitQuiz(id, answers, token);
+      navigate('/dashboard');
     } catch (err) {
       setError(err.message);
     }
@@ -83,28 +82,6 @@ export default function Quiz() {
         </div>
         {error && <p style={{ color: 'var(--danger)' }}>{error}</p>}
       </form>
-
-      {result && (
-        <div className="page-card" style={{ marginTop: '1rem' }}>
-          <h3>Result</h3>
-          <p>Score: {result.score}/{result.max_score}</p>
-          <p>{result.passed ? 'Good work. You can continue to the next unit.' : 'Review the theory and try again.'}</p>
-          {result.detail.map((item) => {
-            const question = questions.find((q) => q.id === item.questionId);
-            return (
-              <div key={item.questionId} style={{ marginTop: '1rem' }}>
-                <p className={`question-result ${item.isCorrect ? 'correct' : 'incorrect'}`}>
-                  {item.isCorrect ? 'Correct' : 'Incorrect'}
-                </p>
-                {!item.isCorrect && question && (
-                  <p>Correct answer: {question.options[item.correct]}</p>
-                )}
-                <small>{item.explanation}</small>
-              </div>
-            );
-          })}
-        </div>
-      )}
     </div>
   );
 }

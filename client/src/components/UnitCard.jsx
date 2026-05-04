@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 export default function UnitCard({ unit }) {
   return (
     <div className="unit-card">
-      <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.75rem', alignItems: 'flex-start' }}>
+      <div className="unit-card-header">
         <div>
           <h3>{unit.title}</h3>
           <p>{unit.overview}</p>
@@ -12,15 +12,20 @@ export default function UnitCard({ unit }) {
           {unit.passed ? 'Completed' : unit.unlocked ? 'Unlocked' : 'Locked'}
         </span>
       </div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', marginTop: '1rem', alignItems: 'center' }}>
+
+      <div className="unit-card-footer">
         <small>Best score: {unit.best_score}%</small>
-        <div>
+        <div className="unit-card-actions">
           <Link to={`/units/${unit.id}`}>
             <button className="secondary">View Unit</button>
           </Link>
-          <Link to={`/units/${unit.id}/quiz`}>
-            <button className="primary" disabled={!unit.unlocked}>Quiz</button>
-          </Link>
+          {unit.unlocked ? (
+            <Link to={`/units/${unit.id}/quiz`}>
+              <button className="primary">Quiz</button>
+            </Link>
+          ) : (
+            <span className="locked-pill">Locked</span>
+          )}
         </div>
       </div>
     </div>

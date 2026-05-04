@@ -12,14 +12,10 @@ export default function TopNav() {
 
   return (
     <nav className="top-nav">
-      <div className="brand">EkpLog JS</div>
+      <Link to={token ? '/dashboard' : '/login'} className="brand">EkpLog JS</Link>
       <div className="menu">
         {token ? (
-          <>
-            <Link to="/dashboard">Dashboard</Link>
-            <Link to="/review-quiz">Review Quiz</Link>
-            <button className="secondary" onClick={handleLogout}>Logout</button>
-          </>
+          <button className="nav-logout" onClick={handleLogout}>Logout</button>
         ) : null}
       </div>
     </nav>

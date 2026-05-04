@@ -5,6 +5,25 @@ import { getToken } from '../auth';
 import UnitCard from '../components/UnitCard';
 import ProgressCard from '../components/ProgressCard';
 
+function getPrimaryAction(units) {
+  const unlockedUnpassed = units.find((unit) => unit.unlocked && !unit.passed);
+  if (unlockedUnpassed) {
+    return {
+      label: unlockedUnpassed.attempts > 0 ? 'Continue Unit' : 'Start Unit',
+      path: `/units/${unlockedUnpassed.id}`
+    };
+  }
+
+  if (units.length) {
+    return {
+      label: 'Review Quiz',
+      path: '/review-quiz'
+    };
+  }
+
+  return null;
+}
+
 export default function Dashboard() {
   const navigate = useNavigate();
   const token = getToken();
@@ -37,23 +56,32 @@ export default function Dashboard() {
     return null;
   }
 
+  const primaryAction = getPrimaryAction(units);
+
   return (
     <div>
-      <div className="page-card">
-        <p>Welcome, {user?.name || 'student'}!</p>
+      <div className="page-card hero-panel">
+        <p className="hero-eyebrow">Welcome, {user?.name || 'student'}!</p>
         <h1 className="hero-title">JavaScript Learning Dashboard</h1>
-        <p className="hero-copy">Track your progress, take quizzes, and see recommendations based on your performance.</p>
+        <p className="hero-copy">Track progress, focus on the next useful step, and build momentum without clutter.</p>
+        {primaryAction && (
+          <div className="hero-actions">
+            <button className="primary" type="button" onClick={() => navigate(primaryAction.path)}>
+              {primaryAction.label}
+            </button>
+          </div>
+        )}
       </div>
 
       {error && <p style={{ color: 'var(--danger)' }}>{error}</p>}
 
-      <div className="grid-3" style={{ marginTop: '1.5rem' }}>
-        <ProgressCard title="Completed units" value={dashboard?.summary.completedUnits || 0} description="Units you have passed." />
+      <div className="grid-3" style={{ marginTop: '1.25rem' }}>
+        <ProgressCard featured title="Completed units" value={dashboard?.summary.completedUnits || 0} description="Units you have passed." />
         <ProgressCard title="Average score" value={`${dashboard?.summary.averageScore || 0}%`} description="Average of your best performances." />
         <ProgressCard title="Progress rate" value={`${dashboard?.summary.completionRate || 0}%`} description="Overall completion percentage." />
       </div>
 
-      <div className="grid-2" style={{ marginTop: '1.5rem' }}>
+      <div className="grid-2 dashboard-columns" style={{ marginTop: '1.5rem' }}>
         <div className="page-card">
           <h3>Units</h3>
           <div style={{ display: 'grid', gap: '1rem' }}>
@@ -63,14 +91,19 @@ export default function Dashboard() {
         <div className="page-card">
           <h3>Recommendations</h3>
           {dashboard?.recommendations.length ? (
-            dashboard.recommendations.map((rec, index) => (
-              <div key={index} className="recommendation-card" style={{ marginBottom: '1rem' }}>
-                <h3>{rec.title}</h3>
-                <p>{rec.message}</p>
-              </div>
-            ))
+            <div className="recommendation-list">
+              {dashboard.recommendations.map((rec, index) => (
+                <div key={index} className="recommendation-card">
+                  <h3>{rec.title}</h3>
+                  <p>{rec.message}</p>
+                </div>
+              ))}
+            </div>
           ) : (
-            <p>Keep taking quizzes to generate personalized recommendations.</p>
+            <div className="recommendation-empty">
+              <h4>No urgent recommendations</h4>
+              <p>You are in a good spot. Continue with the next unit or take a review quiz to keep improving.</p>
+            </div>
           )}
         </div>
       </div>

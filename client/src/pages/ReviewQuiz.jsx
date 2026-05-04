@@ -8,7 +8,6 @@ export default function ReviewQuiz() {
   const token = getToken();
   const [questions, setQuestions] = useState([]);
   const [answers, setAnswers] = useState([]);
-  const [result, setResult] = useState(null);
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -40,8 +39,8 @@ export default function ReviewQuiz() {
     event.preventDefault();
     setError('');
     try {
-      const submission = await submitReviewQuiz(answers, token);
-      setResult(submission);
+      await submitReviewQuiz(answers, token);
+      navigate('/dashboard');
     } catch (err) {
       setError(err.message);
     }
@@ -76,14 +75,6 @@ export default function ReviewQuiz() {
         </div>
         {error && <p style={{ color: 'var(--danger)' }}>{error}</p>}
       </form>
-
-      {result && (
-        <div className="page-card" style={{ marginTop: '1rem' }}>
-          <h3>Result</h3>
-          <p>Score: {result.score}/{result.max_score}</p>
-          <p>{result.passed ? 'Great job. Your learning pace looks strong.' : 'More review is needed in the areas you found difficult.'}</p>
-        </div>
-      )}
     </div>
   );
 }

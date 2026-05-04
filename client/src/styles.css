@@ -149,15 +149,42 @@ nav.top-nav .menu {
   align-items: center;
 }
 
+.nav-logout {
+  background: transparent;
+  color: var(--muted);
+  padding: 0.25rem 0;
+  box-shadow: none;
+}
+
+.nav-logout:hover {
+  color: var(--text);
+  transform: none;
+  box-shadow: none;
+}
+
 .hero-title {
   margin: 0 0 0.5rem;
   font-size: clamp(2rem, 3vw, 3rem);
+}
+
+.hero-eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-weight: 600;
 }
 
 .hero-copy {
   color: var(--muted);
   max-width: 720px;
   line-height: 1.75;
+}
+
+.hero-panel {
+  padding: 1.9rem 2rem;
+}
+
+.hero-actions {
+  margin-top: 1.25rem;
 }
 
 .grid-3,
@@ -191,6 +218,29 @@ nav.top-nav .menu {
   margin-top: 0;
 }
 
+.summary-card {
+  min-height: 188px;
+}
+
+.summary-card.featured {
+  background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
+  box-shadow: 0 22px 34px rgba(37, 99, 235, 0.1);
+}
+
+.summary-value {
+  font-size: clamp(2.3rem, 4vw, 3.25rem);
+  margin: 0.9rem 0 0.45rem;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #132344;
+}
+
+.summary-description {
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
 .badge {
   display: inline-flex;
   padding: 0.35rem 0.75rem;
@@ -203,6 +253,18 @@ nav.top-nav .menu {
 .badge.warning { background: #fef9c3; color: #b45309; }
 .badge.danger { background: #fee2e2; color: #b91c1c; }
 .badge.locked { background: #e2e8f0; color: #475569; }
+
+.locked-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 96px;
+  padding: 0.9rem 1rem;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #475569;
+  font-weight: 700;
+}
 
 .code-sample {
   background: #0f172a;
@@ -237,6 +299,60 @@ nav.top-nav .menu {
 
 .question-result.correct { color: var(--success); }
 .question-result.incorrect { color: var(--danger); }
+
+.unit-card-header,
+.unit-card-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.unit-card-header {
+  align-items: flex-start;
+}
+
+.unit-card-header p {
+  margin-bottom: 0;
+  line-height: 1.6;
+}
+
+.unit-card-footer {
+  margin-top: 1.1rem;
+  align-items: center;
+}
+
+.unit-card-actions {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.recommendation-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.recommendation-empty {
+  border-radius: 18px;
+  padding: 1.25rem;
+  background: linear-gradient(180deg, #fbfdff 0%, #f4f8ff 100%);
+  border: 1px solid rgba(191, 219, 254, 0.7);
+}
+
+.recommendation-empty h4 {
+  margin: 0 0 0.5rem;
+}
+
+.recommendation-empty p,
+.recommendation-card p {
+  margin-bottom: 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.dashboard-columns {
+  align-items: start;
+}
 
 .auth-layout {
   position: relative;
@@ -440,5 +556,16 @@ footer {
 
   nav.top-nav .menu {
     gap: 0.75rem;
+  }
+
+  .unit-card-header,
+  .unit-card-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .unit-card-actions {
+    width: 100%;
+    flex-wrap: wrap;
   }
 }
