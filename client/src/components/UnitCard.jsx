@@ -1,6 +1,14 @@
 import { Link } from 'react-router-dom';
 
 export default function UnitCard({ unit }) {
+  const actionLabel = unit.passed
+    ? 'Review lesson'
+    : unit.unlocked
+      ? unit.attempts > 0
+        ? 'Continue lesson'
+        : 'Start lesson'
+      : 'Preview lesson';
+
   return (
     <div className="unit-card">
       <div className="unit-card-header">
@@ -17,11 +25,11 @@ export default function UnitCard({ unit }) {
         <small>Best score: {unit.best_score}%</small>
         <div className="unit-card-actions">
           <Link to={`/units/${unit.id}`}>
-            <button className="secondary">View Unit</button>
+            <button className="primary">{actionLabel}</button>
           </Link>
           {unit.unlocked ? (
             <Link to={`/units/${unit.id}/quiz`}>
-              <button className="primary">Quiz</button>
+              <button className="unit-quiz-link">Quiz</button>
             </Link>
           ) : (
             <span className="locked-pill">Locked</span>
