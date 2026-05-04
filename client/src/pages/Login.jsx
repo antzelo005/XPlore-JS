@@ -28,18 +28,18 @@ export default function Login() {
   return (
     <div className="auth-box">
       <div className="page-card">
-        <h2>Σύνδεση</h2>
-        <p>Συνδεθείτε για να συνεχίσετε την εκμάθηση JavaScript.</p>
+        <h2>Login</h2>
+        <p>Sign in to continue learning JavaScript.</p>
         <form onSubmit={handleSubmit}>
-          <label>Ηλεκτρονική Διεύθυνση</label>
+          <label>Email Address</label>
           <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" required />
-          <label>Κωδικός</label>
+          <label>Password</label>
           <input value={password} onChange={(e) => setPassword(e.target.value)} type="password" required />
           {error && <p style={{ color: 'var(--danger)' }}>{error}</p>}
-          <button className="primary" type="submit">Σύνδεση</button>
+          <button className="primary" type="submit">Login</button>
         </form>
         <p style={{ marginTop: '1rem' }}>
-          Δεν έχεις λογαριασμό; <Link to="/register">Εγγραφή</Link>
+          Don't have an account? <Link to="/register">Register</Link>
         </p>
       </div>
     </div>

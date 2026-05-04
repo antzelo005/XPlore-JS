@@ -51,14 +51,14 @@ export default function Quiz() {
   }
 
   if (!questions.length) {
-    return <p>Φόρτωση quiz...</p>;
+    return <p>Loading quiz...</p>;
   }
 
   return (
     <div>
       <div className="page-card">
-        <h1>Quiz: {unit?.title || 'Ενότητα'}</h1>
-        <p>Απάντησε σωστά και δες πώς βελτιώνεται η πρόοδος σου.</p>
+        <h1>Quiz: {unit?.title || 'Unit'}</h1>
+        <p>Answer correctly and see how your progress improves.</p>
       </div>
 
       <form onSubmit={handleSubmit} className="page-card" style={{ marginTop: '1rem' }}>
@@ -78,26 +78,26 @@ export default function Quiz() {
           </div>
         ))}
         <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginTop: '1.5rem' }}>
-          <button className="primary" type="submit">Υποβολή Απαντήσεων</button>
-          <button className="secondary" type="button" onClick={() => navigate(`/units/${id}`)}>Επιστροφή στην ενότητα</button>
+          <button className="primary" type="submit">Submit Answers</button>
+          <button className="secondary" type="button" onClick={() => navigate(`/units/${id}`)}>Back to Unit</button>
         </div>
         {error && <p style={{ color: 'var(--danger)' }}>{error}</p>}
       </form>
 
       {result && (
         <div className="page-card" style={{ marginTop: '1rem' }}>
-          <h3>Αποτέλεσμα</h3>
+          <h3>Result</h3>
           <p>Score: {result.score}/{result.max_score}</p>
-          <p>{result.passed ? 'Καλή δουλειά! Μπορείς να συνεχίσεις στην επόμενη ενότητα.' : 'Κάνε επανάληψη στη θεωρία και ξαναπροσπάθησε.'}</p>
+          <p>{result.passed ? 'Good work. You can continue to the next unit.' : 'Review the theory and try again.'}</p>
           {result.detail.map((item) => {
             const question = questions.find((q) => q.id === item.questionId);
             return (
               <div key={item.questionId} style={{ marginTop: '1rem' }}>
                 <p className={`question-result ${item.isCorrect ? 'correct' : 'incorrect'}`}>
-                  {item.isCorrect ? 'Σωστό' : 'Λάθος'}
+                  {item.isCorrect ? 'Correct' : 'Incorrect'}
                 </p>
                 {!item.isCorrect && question && (
-                  <p>Σωστή απάντηση: {question.options[item.correct]}</p>
+                  <p>Correct answer: {question.options[item.correct]}</p>
                 )}
                 <small>{item.explanation}</small>
               </div>

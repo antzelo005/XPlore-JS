@@ -9,14 +9,14 @@ export default function UnitCard({ unit }) {
           <p>{unit.overview}</p>
         </div>
         <span className={`badge ${unit.passed ? 'success' : unit.unlocked ? 'warning' : 'locked'}`}>
-          {unit.passed ? 'Ολοκληρώθηκε' : unit.unlocked ? 'Ανοιχτή' : 'Κλειδωμένη'}
+          {unit.passed ? 'Completed' : unit.unlocked ? 'Unlocked' : 'Locked'}
         </span>
       </div>
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', marginTop: '1rem', alignItems: 'center' }}>
-        <small>Καλύτερο score: {unit.best_score}%</small>
+        <small>Best score: {unit.best_score}%</small>
         <div>
           <Link to={`/units/${unit.id}`}>
-            <button className="secondary">Δες ενότητα</button>
+            <button className="secondary">View Unit</button>
           </Link>
           <Link to={`/units/${unit.id}/quiz`}>
             <button className="primary" disabled={!unit.unlocked}>Quiz</button>

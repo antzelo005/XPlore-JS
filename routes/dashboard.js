@@ -29,14 +29,14 @@ router.get('/', authorize, async (req, res, next) => {
           type: 'review',
           unitId: row.id,
           title: row.title,
-          message: 'Χαμηλό score. Προτείνεται επανάληψη και σημειώσεις.'
+          message: 'Low score. Review and notes are recommended.'
         });
       } else if (best >= 85 && row.sequence < totalUnits) {
         list.push({
           type: 'unlock',
           unitId: row.id + 1,
-          title: `Ξεκλείδωσε την επόμενη ενότητα`,
-          message: `Καλό αποτέλεσμα στην ενότητα ${row.title}. Μετάβασε στην επόμενη.`
+          title: 'Unlock the next unit',
+          message: `Strong result in ${row.title}. Move on to the next unit.`
         });
       }
       return list;

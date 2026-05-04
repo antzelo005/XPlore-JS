@@ -27,7 +27,7 @@ export default function UnitDetails() {
   }, [id, token, navigate]);
 
   if (!unit) {
-    return <p>Φόρτωση ενότητας...</p>;
+    return <p>Loading unit...</p>;
   }
 
   return (
@@ -35,16 +35,16 @@ export default function UnitDetails() {
       <h1>{unit.title}</h1>
       <p>{unit.overview}</p>
       <div className="card" style={{ marginTop: '1rem' }}>
-        <h3>Εκπαιδευτικό Υλικό</h3>
+        <h3>Learning Material</h3>
         <p>{unit.content}</p>
       </div>
       <div className="card" style={{ marginTop: '1rem' }}>
-        <h3>Παράδειγμα κώδικα</h3>
+        <h3>Code Example</h3>
         <pre className="code-sample">{unit.code_example}</pre>
       </div>
       <div style={{ marginTop: '1.5rem', display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-        <Link to={`/units/${unit.id}/quiz`}><button className="primary">Ξεκίνα Quiz</button></Link>
-        <Link to="/dashboard"><button className="secondary">Πίσω στο Dashboard</button></Link>
+        <Link to={`/units/${unit.id}/quiz`}><button className="primary">Start Quiz</button></Link>
+        <Link to="/dashboard"><button className="secondary">Back to Dashboard</button></Link>
       </div>
       {error && <p style={{ color: 'var(--danger)' }}>{error}</p>}
     </div>

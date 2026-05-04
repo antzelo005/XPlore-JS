@@ -50,8 +50,8 @@ export default function ReviewQuiz() {
   return (
     <div>
       <div className="page-card">
-        <h1>Επαναληπτικό Quiz</h1>
-        <p>Απάντησε σε ερωτήσεις από όλες τις ενότητες για να αξιολογήσεις την πρόοδο σου.</p>
+        <h1>Review Quiz</h1>
+        <p>Answer questions from all units to evaluate your progress.</p>
       </div>
 
       <form onSubmit={handleSubmit} className="page-card" style={{ marginTop: '1rem' }}>
@@ -71,17 +71,17 @@ export default function ReviewQuiz() {
           </div>
         ))}
         <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginTop: '1.5rem' }}>
-          <button className="primary" type="submit">Υποβολή</button>
-          <button className="secondary" type="button" onClick={() => navigate('/dashboard')}>Επιστροφή στο Dashboard</button>
+          <button className="primary" type="submit">Submit</button>
+          <button className="secondary" type="button" onClick={() => navigate('/dashboard')}>Back to Dashboard</button>
         </div>
         {error && <p style={{ color: 'var(--danger)' }}>{error}</p>}
       </form>
 
       {result && (
         <div className="page-card" style={{ marginTop: '1rem' }}>
-          <h3>Αποτέλεσμα</h3>
+          <h3>Result</h3>
           <p>Score: {result.score}/{result.max_score}</p>
-          <p>{result.passed ? 'Συγχαρητήρια! Καλός ρυθμός μάθησης.' : 'Χρειάζεται επανάληψη σημείων που αντιμετώπισες δυσκολία.'}</p>
+          <p>{result.passed ? 'Great job. Your learning pace looks strong.' : 'More review is needed in the areas you found difficult.'}</p>
         </div>
       )}
     </div>

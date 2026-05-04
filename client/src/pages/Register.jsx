@@ -29,20 +29,20 @@ export default function Register() {
   return (
     <div className="auth-box">
       <div className="page-card">
-        <h2>Εγγραφή</h2>
-        <p>Δημιουργήστε λογαριασμό για να αποθηκεύετε την πρόοδο σας.</p>
+        <h2>Register</h2>
+        <p>Create an account to save your progress.</p>
         <form onSubmit={handleSubmit}>
-          <label>Όνομα</label>
+          <label>Name</label>
           <input value={name} onChange={(e) => setName(e.target.value)} required />
-          <label>Ηλεκτρονική Διεύθυνση</label>
+          <label>Email Address</label>
           <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" required />
-          <label>Κωδικός</label>
+          <label>Password</label>
           <input value={password} onChange={(e) => setPassword(e.target.value)} type="password" required />
           {error && <p style={{ color: 'var(--danger)' }}>{error}</p>}
-          <button className="primary" type="submit">Εγγραφή</button>
+          <button className="primary" type="submit">Register</button>
         </form>
         <p style={{ marginTop: '1rem' }}>
-          Έχεις λογαριασμό; <Link to="/login">Σύνδεση</Link>
+          Already have an account? <Link to="/login">Login</Link>
         </p>
       </div>
     </div>

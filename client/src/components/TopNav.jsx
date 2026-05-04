@@ -1,10 +1,9 @@
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { clearAuth, getUser, getToken } from '../auth';
+import { clearAuth, getToken } from '../auth';
 
 export default function TopNav() {
   const navigate = useNavigate();
   const location = useLocation();
-  const user = getUser();
   const token = getToken();
 
   function handleLogout() {
@@ -19,11 +18,11 @@ export default function TopNav() {
         {token ? (
           <>
             <Link to="/dashboard">Dashboard</Link>
-            <Link to="/review-quiz">Επαναληπτικό Quiz</Link>
-            <button className="secondary" onClick={handleLogout}>Έξοδος</button>
+            <Link to="/review-quiz">Review Quiz</Link>
+            <button className="secondary" onClick={handleLogout}>Logout</button>
           </>
         ) : (
-          location.pathname === '/register' ? <Link to="/login">Σύνδεση</Link> : <Link to="/register">Εγγραφή</Link>
+          location.pathname === '/register' ? <Link to="/login">Login</Link> : <Link to="/register">Register</Link>
         )}
       </div>
     </nav>

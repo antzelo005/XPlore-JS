@@ -40,28 +40,28 @@ export default function Dashboard() {
   return (
     <div>
       <div className="page-card">
-        <p>Καλώς ήρθες, {user?.name || 'Φοιτητή'}!</p>
-        <h1 className="hero-title">Dashboard Εκμάθησης JavaScript</h1>
-        <p className="hero-copy">Παρακολούθησε την πρόοδο σου, κάνε quiz και δες recommendations βασισμένα στις επιδόσεις σου.</p>
+        <p>Welcome, {user?.name || 'student'}!</p>
+        <h1 className="hero-title">JavaScript Learning Dashboard</h1>
+        <p className="hero-copy">Track your progress, take quizzes, and see recommendations based on your performance.</p>
       </div>
 
       {error && <p style={{ color: 'var(--danger)' }}>{error}</p>}
 
       <div className="grid-3" style={{ marginTop: '1.5rem' }}>
-        <ProgressCard title="Ολοκληρωμένες ενότητες" value={dashboard?.summary.completedUnits || 0} description="Ενότητες που έχεις περάσει." />
-        <ProgressCard title="Μέσο score" value={`${dashboard?.summary.averageScore || 0}%`} description="Μέσος όρος από τις καλύτερες επιδόσεις." />
-        <ProgressCard title="Ποσοστό προόδου" value={`${dashboard?.summary.completionRate || 0}%`} description="Συνολικό ποσοστό ολοκλήρωσης." />
+        <ProgressCard title="Completed units" value={dashboard?.summary.completedUnits || 0} description="Units you have passed." />
+        <ProgressCard title="Average score" value={`${dashboard?.summary.averageScore || 0}%`} description="Average of your best performances." />
+        <ProgressCard title="Progress rate" value={`${dashboard?.summary.completionRate || 0}%`} description="Overall completion percentage." />
       </div>
 
       <div className="grid-2" style={{ marginTop: '1.5rem' }}>
         <div className="page-card">
-          <h3>Ενότητες</h3>
+          <h3>Units</h3>
           <div style={{ display: 'grid', gap: '1rem' }}>
             {units.map((unit) => <UnitCard key={unit.id} unit={unit} />)}
           </div>
         </div>
         <div className="page-card">
-          <h3>Προτάσεις</h3>
+          <h3>Recommendations</h3>
           {dashboard?.recommendations.length ? (
             dashboard.recommendations.map((rec, index) => (
               <div key={index} className="recommendation-card" style={{ marginBottom: '1rem' }}>
@@ -70,7 +70,7 @@ export default function Dashboard() {
               </div>
             ))
           ) : (
-            <p>Συνέχισε με quiz για να δημιουργηθούν personalized recommendations.</p>
+            <p>Keep taking quizzes to generate personalized recommendations.</p>
           )}
         </div>
       </div>
