@@ -1,9 +1,8 @@
-import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { clearAuth, getToken } from '../auth';
 
 export default function TopNav() {
   const navigate = useNavigate();
-  const location = useLocation();
   const token = getToken();
 
   function handleLogout() {
@@ -21,9 +20,7 @@ export default function TopNav() {
             <Link to="/review-quiz">Review Quiz</Link>
             <button className="secondary" onClick={handleLogout}>Logout</button>
           </>
-        ) : (
-          location.pathname === '/register' ? <Link to="/login">Login</Link> : <Link to="/register">Register</Link>
-        )}
+        ) : null}
       </div>
     </nav>
   );

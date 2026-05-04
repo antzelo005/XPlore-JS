@@ -26,22 +26,51 @@ export default function Login() {
   }
 
   return (
-    <div className="auth-box">
-      <div className="page-card">
-        <h2>Login</h2>
-        <p>Sign in to continue learning JavaScript.</p>
-        <form onSubmit={handleSubmit}>
-          <label>Email Address</label>
-          <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" required />
-          <label>Password</label>
-          <input value={password} onChange={(e) => setPassword(e.target.value)} type="password" required />
-          {error && <p style={{ color: 'var(--danger)' }}>{error}</p>}
-          <button className="primary" type="submit">Login</button>
-        </form>
-        <p style={{ marginTop: '1rem' }}>
-          Don't have an account? <Link to="/register">Register</Link>
+    <section className="auth-layout">
+      <div className="auth-glow auth-glow-one" />
+      <div className="auth-glow auth-glow-two" />
+
+      <div className="auth-showcase">
+        <span className="auth-kicker">JavaScript Learning Space</span>
+        <h1>Learn with structure, not chaos.</h1>
+        <p>
+          Track unit progress, unlock quizzes, and build a steady learning rhythm with a cleaner study dashboard.
         </p>
+
+        <div className="auth-feature-list">
+          <div className="auth-feature-card">
+            <strong>3 guided units</strong>
+            <span>From fundamentals to DOM and async basics.</span>
+          </div>
+          <div className="auth-feature-card">
+            <strong>Instant quiz feedback</strong>
+            <span>See where you are strong and what needs review.</span>
+          </div>
+          <div className="auth-feature-card">
+            <strong>Progress-driven flow</strong>
+            <span>Recommendations adapt to your latest results.</span>
+          </div>
+        </div>
       </div>
-    </div>
+
+      <div className="auth-panel">
+        <div className="auth-panel-inner">
+          <span className="auth-kicker">Welcome back</span>
+          <h2>Login</h2>
+          <p className="auth-copy">Sign in to continue your JavaScript learning path.</p>
+          <form onSubmit={handleSubmit}>
+            <label>Email Address</label>
+            <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" placeholder="you@example.com" required />
+            <label>Password</label>
+            <input value={password} onChange={(e) => setPassword(e.target.value)} type="password" placeholder="Enter your password" required />
+            {error && <p className="auth-error">{error}</p>}
+            <button className="primary auth-submit" type="submit">Login</button>
+          </form>
+          <p className="auth-switch">
+            Don't have an account? <Link to="/register">Register</Link>
+          </p>
+        </div>
+      </div>
+    </section>
   );
 }
