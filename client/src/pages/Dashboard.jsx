@@ -75,6 +75,7 @@ export default function Dashboard() {
     [showAllUnits, units]
   );
   const hiddenCount = Math.max(units.length - DEFAULT_VISIBLE_UNITS, 0);
+  const chartRows = dashboard?.stats || [];
 
   return (
     <div>
@@ -114,6 +115,46 @@ export default function Dashboard() {
         <ProgressCard featured title="Completed units" value={dashboard?.summary.completedUnits || 0} description="Units you have passed." />
         <ProgressCard title="Average score" value={`${dashboard?.summary.averageScore || 0}%`} description="Average of your best performances." />
         <ProgressCard title="Progress rate" value={`${dashboard?.summary.completionRate || 0}%`} description="Overall completion percentage." />
+      </div>
+
+      <div className="page-card progress-chart-panel" style={{ marginTop: '1.5rem' }}>
+        <div className="section-heading">
+          <div>
+            <h3>Progress by unit</h3>
+            <p>See which units are already strong and which ones still need another pass.</p>
+          </div>
+          <div className="chart-legend" aria-hidden="true">
+            <span><i className="legend-swatch passed"></i>Passed</span>
+            <span><i className="legend-swatch active"></i>Unlocked</span>
+            <span><i className="legend-swatch locked"></i>Locked</span>
+          </div>
+        </div>
+        {chartRows.length ? (
+          <div className="progress-chart">
+            {chartRows.map((row) => {
+              const barClass = row.passed ? 'passed' : row.unlocked ? 'active' : 'locked';
+
+              return (
+                <div key={row.id} className="progress-chart-row">
+                  <div className="progress-chart-meta">
+                    <strong>{row.title}</strong>
+                    <span>
+                      {row.attempts > 0 ? `${row.best_score}% best score` : row.unlocked ? 'Ready to start' : 'Locked'}
+                    </span>
+                  </div>
+                  <div className="progress-chart-track" role="img" aria-label={`${row.title}: ${row.best_score}% best score`}>
+                    <div className={`progress-chart-fill ${barClass}`} style={{ width: `${row.best_score}%` }}></div>
+                  </div>
+                  <div className="progress-chart-value">
+                    <span>{row.best_score}%</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        ) : (
+          <p className="chart-empty">Your unit scores will appear here after your first quiz attempt.</p>
+        )}
       </div>
 
       <div className="grid-2 dashboard-columns" style={{ marginTop: '1.5rem' }}>

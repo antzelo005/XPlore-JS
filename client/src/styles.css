@@ -422,6 +422,125 @@ nav.top-nav .menu {
   align-items: start;
 }
 
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
+}
+
+.section-heading h3 {
+  margin: 0;
+}
+
+.section-heading p {
+  margin: 0.45rem 0 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.progress-chart-panel {
+  overflow: hidden;
+}
+
+.progress-chart {
+  display: grid;
+  gap: 0.95rem;
+}
+
+.progress-chart-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(180px, 2fr) 72px;
+  gap: 1rem;
+  align-items: center;
+}
+
+.progress-chart-meta strong,
+.progress-chart-meta span {
+  display: block;
+}
+
+.progress-chart-meta strong {
+  margin-bottom: 0.2rem;
+}
+
+.progress-chart-meta span {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.progress-chart-track {
+  position: relative;
+  height: 14px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.progress-chart-fill {
+  height: 100%;
+  min-width: 10px;
+  border-radius: inherit;
+}
+
+.progress-chart-fill.passed {
+  background: linear-gradient(135deg, #16a34a 0%, #4ade80 100%);
+}
+
+.progress-chart-fill.active {
+  background: linear-gradient(135deg, #2563eb 0%, #60a5fa 100%);
+}
+
+.progress-chart-fill.locked {
+  background: linear-gradient(135deg, #94a3b8 0%, #cbd5e1 100%);
+}
+
+.progress-chart-value {
+  text-align: right;
+  color: #132344;
+  font-weight: 700;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.9rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.chart-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.legend-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.legend-swatch.passed {
+  background: #22c55e;
+}
+
+.legend-swatch.active {
+  background: #3b82f6;
+}
+
+.legend-swatch.locked {
+  background: #94a3b8;
+}
+
+.chart-empty {
+  margin: 0;
+  color: var(--muted);
+}
+
 .sticky-sidebar {
   position: sticky;
   top: 5.75rem;
@@ -649,5 +768,20 @@ footer {
 
   .sticky-sidebar {
     position: static;
+  }
+
+  .section-heading,
+  .progress-chart-row {
+    grid-template-columns: 1fr;
+  }
+
+  .progress-chart-row {
+    gap: 0.55rem;
+  }
+
+  .progress-chart-value,
+  .chart-legend {
+    text-align: left;
+    justify-content: flex-start;
   }
 }
