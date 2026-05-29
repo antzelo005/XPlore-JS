@@ -37,20 +37,31 @@ Implemented features in the current codebase:
 
 > Replace the placeholders below with real screenshots before publishing the repository publicly.
 
-![Login Screen](/docs/screenshots/login.png)
-`(Use a screenshot of the Login page showing the branded auth layout, email/password form, and the learning platform introduction panel.)`
+**Login Screen**
+<img width="1866" height="911" alt="image" src="https://github.com/user-attachments/assets/a84cf67b-ff95-47d6-be49-afb3c60150f3" />
 
-![Dashboard](/docs/screenshots/dashboard.png)
-`(Use a screenshot of the main Dashboard overview with summary cards, recommendations drawer, and progress chart visible.)`
 
-![Unit Details](/docs/screenshots/unit.png)
-`(Use a screenshot of a lesson page showing the unit title, theory sections, code examples, tips, common mistakes, and practice prompts.)`
+**Dashboard**
+<img width="1865" height="915" alt="image" src="https://github.com/user-attachments/assets/0f96ca2e-276d-4339-95b6-1cb256278db1" />
+<img width="1858" height="918" alt="image" src="https://github.com/user-attachments/assets/a66f9638-e585-4a29-b7eb-9a156e153dd5" />
+<img width="1854" height="915" alt="image" src="https://github.com/user-attachments/assets/49b0574e-4b54-4be8-b38e-acee9f4ad713" />
 
-![Quiz Flow](/docs/screenshots/quiz.png)
-`(Use a screenshot of a unit quiz with question cards, difficulty badge, topic label, selected answer state, and hint section visible.)`
 
-![Statistics](/docs/screenshots/stats.png)
-`(Use a screenshot of the Dashboard analytics area showing weak topics, frequent mistakes, attempts, learning time, and per-unit score visualization.)`
+**Unit Details**
+<img width="1859" height="920" alt="image" src="https://github.com/user-attachments/assets/20327f21-d689-47c7-ae29-c65681e5af53" />
+<img width="1858" height="917" alt="image" src="https://github.com/user-attachments/assets/3014f152-b891-4427-82d4-f5d5eca383ff" />
+
+
+**Quiz Flow**
+<img width="1860" height="915" alt="image" src="https://github.com/user-attachments/assets/6a53fb82-33bf-4499-870a-803104836641" />
+<img width="1863" height="916" alt="image" src="https://github.com/user-attachments/assets/18d16e28-a239-4b92-b309-ad1ca8d68cbf" />
+<img width="1859" height="917" alt="image" src="https://github.com/user-attachments/assets/6b330f07-912a-428d-a507-5420a8937ab0" />
+<img width="1856" height="916" alt="image" src="https://github.com/user-attachments/assets/8108c9b8-4d96-4d1b-8bfc-25e05c7a4e76" />
+
+**Statistics**
+<img width="1277" height="387" alt="image" src="https://github.com/user-attachments/assets/2706c53b-351c-4a8a-866a-ddc9e675b2f5" />
+<img width="818" height="908" alt="image" src="https://github.com/user-attachments/assets/bf52bea6-37dc-4ead-9f68-d23e4b311444" />
+
 
 ## Tech Stack
 
