@@ -1,49 +1,190 @@
-# EkpLog
+# XPlore JS
 
-Educational web application for learning JavaScript with:
-- `React + Vite` frontend
-- `Node.js + Express` backend
-- `PostgreSQL` database
+> An adaptive JavaScript learning platform built with React, Express, and PostgreSQL.
 
-The project is aligned with the assignment topic `Educational Software for Learning a Programming Language`, with JavaScript as the selected language.
+![React](https://img.shields.io/badge/Frontend-React-61DAFB?logo=react&logoColor=white)
+![Node.js](https://img.shields.io/badge/Runtime-Node.js-339933?logo=node.js&logoColor=white)
+![Express](https://img.shields.io/badge/API-Express-000000?logo=express&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL-4169E1?logo=postgresql&logoColor=white)
+![JWT](https://img.shields.io/badge/Auth-JWT-000000?logo=jsonwebtokens&logoColor=white)
+
+## Overview
+
+**XPlore JS** is a full-stack educational web application for learning JavaScript through structured lesson content, guided quizzes, review activities, and progress analytics.
+
+The platform is designed to do more than deliver multiple-choice questions. It combines lesson material, adaptive quiz behavior, learning-path control, visit tracking, and user-facing analytics into a single study workflow. Learners can register, explore units in sequence, take quizzes, receive targeted recommendations, and monitor their progress through a personalized dashboard.
 
 ## Features
 
-- Rich lesson content across multiple JavaScript units
-- Per-unit quizzes and cross-unit review quiz
-- User authentication with register/login
+Implemented features in the current codebase:
+
+- User authentication with register, login, and JWT-protected routes
+- Structured learning units with rich lesson content
+- Unit-specific quizzes
+- Cross-unit review quizzes
+- Adaptive learning bands: remedial, guided, and advanced
+- Locked/unlocked progression between units
+- Hint-supported quiz experience
+- Visit tracking and lesson duration tracking
 - Progress tracking stored in PostgreSQL
-- Unit visit tracking with duration recording
-- Adaptive learning paths based on quiz performance
-- Locked/unlocked lesson flow
-- Dashboard statistics, weak topics, frequent mistakes, and recommendations
+- Dashboard analytics for attempts, scores, completion, and learning time
+- Weak topics detection based on question-level performance
+- Frequent mistakes tracking from detailed answer records
+- Recommendation system with explanatory reasons
+- Bonus challenge behavior for stronger learners
 
-## Project Structure
+## Screenshots
 
-- `server.js`: Express application entry point
-- `routes/`: API routes and learning logic
-- `db/init.sql`: database schema
-- `db/seed.sql`: seed content and quiz data
-- `client/`: React frontend
-- `design.md`: older design notes
-- `PROJECT_OVERVIEW.md`: assignment-oriented overview of the final implementation
+> Replace the placeholders below with real screenshots before publishing the repository publicly.
 
-## Requirements
+![Login Screen](/docs/screenshots/login.png)
+`(Use a screenshot of the Login page showing the branded auth layout, email/password form, and the learning platform introduction panel.)`
 
-- Node.js 18+
+![Dashboard](/docs/screenshots/dashboard.png)
+`(Use a screenshot of the main Dashboard overview with summary cards, recommendations drawer, and progress chart visible.)`
+
+![Unit Details](/docs/screenshots/unit.png)
+`(Use a screenshot of a lesson page showing the unit title, theory sections, code examples, tips, common mistakes, and practice prompts.)`
+
+![Quiz Flow](/docs/screenshots/quiz.png)
+`(Use a screenshot of a unit quiz with question cards, difficulty badge, topic label, selected answer state, and hint section visible.)`
+
+![Statistics](/docs/screenshots/stats.png)
+`(Use a screenshot of the Dashboard analytics area showing weak topics, frequent mistakes, attempts, learning time, and per-unit score visualization.)`
+
+## Tech Stack
+
+### Frontend
+
+- React 18
+- React Router DOM
+- Vite
+- Custom CSS
+
+### Backend
+
+- Node.js
+- Express
+- Helmet
+- CORS
+- dotenv
+
+### Database
+
 - PostgreSQL
-- `psql` available in the terminal
+- `pg` Node client
 
-## Setup
+### Security
 
-1. Install dependencies:
+- JWT authentication
+- Password hashing with `bcryptjs`
+- Protected API routes via middleware
 
-```powershell
+## System Architecture
+
+XPlore JS follows a classic three-layer web architecture:
+
+- **React frontend** for the user interface and client-side routing
+- **Express API** for authentication, lesson delivery, quiz logic, adaptive recommendations, and analytics
+- **PostgreSQL** for persistent storage of users, units, attempts, answer details, and visit tracking
+
+```mermaid
+flowchart LR
+    A[React Frontend] --> B[Express API]
+    B --> C[PostgreSQL]
+```
+
+## Database Design
+
+The current implementation uses six main tables:
+
+- **`users`**: stores registered learners, email identity, password hash, and visit metadata
+- **`units`**: stores lesson content, theory sections, examples, tips, mistakes, practice prompts, and unlock settings
+- **`quiz_questions`**: stores unit and review questions, options, correct answers, hints, difficulty, topic, and bonus flags
+- **`quiz_attempts`**: stores each quiz submission, score, duration, pass/fail status, adaptive band, and recommended path
+- **`question_attempt_details`**: stores per-question correctness, selected answer, correct answer, topic, and difficulty for analytics
+- **`unit_visits`**: stores lesson visits, timestamps, completion state, and time spent per unit
+
+This structure supports adaptive learning, weak-topic analysis, frequent mistake detection, and time-based progress tracking.
+
+## Installation
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/your-username/XPlore-JS.git
+cd XPlore-JS
+```
+
+### 2. Install dependencies
+
+Backend dependencies:
+
+```bash
 npm install
+```
+
+Frontend dependencies:
+
+```bash
 npm install --prefix client
 ```
 
-2. Configure `.env`:
+### 3. Set up PostgreSQL
+
+Create the database:
+
+```bash
+createdb ekplog
+```
+
+### 4. Configure environment variables
+
+Create a `.env` file in the project root.
+
+### 5. Initialize the schema
+
+In **PowerShell**:
+
+```powershell
+psql $env:DATABASE_URL -f db/init.sql
+psql $env:DATABASE_URL -f db/seed.sql
+```
+
+In **cmd**:
+
+```bat
+psql "%DATABASE_URL%" -f db\init.sql
+psql "%DATABASE_URL%" -f db\seed.sql
+```
+
+If your shell does not already expose `DATABASE_URL`, use explicit PostgreSQL credentials with `psql -h ... -U ... -d ...`.
+
+### 6. Start the backend
+
+```bash
+npm run dev
+```
+
+### 7. Start the frontend
+
+```bash
+npm run client
+```
+
+Frontend default URL:
+
+```text
+http://localhost:5173
+```
+
+Backend default URL:
+
+```text
+http://localhost:4000
+```
+
+## Environment Variables
 
 ```env
 PORT=4000
@@ -52,74 +193,87 @@ JWT_SECRET=ChangeThisSecret
 FRONTEND_URL=http://localhost:5173
 ```
 
-3. Create the database if it does not already exist:
+## Usage Flow
 
-```powershell
-createdb ekplog
+The current product flow is:
+
+1. **Register** a new learner account
+2. **Study** an unlocked JavaScript unit
+3. **Take** the unit quiz
+4. **Receive** adaptive recommendations based on performance
+5. **Track** progress, weak topics, mistakes, and learning time in the dashboard
+
+## Adaptive Learning
+
+Adaptive behavior is implemented directly in the backend logic and reflected in the frontend quiz and dashboard flows.
+
+- **Remedial**: users below 60% are guided toward easier question sets and review-oriented recommendations
+- **Guided**: users between 60% and 85% follow the normal progression path
+- **Advanced**: users above 85% can unlock stronger follow-up recommendations and bonus-style quiz behavior
+- **Hints**: quiz questions include optional hints, which are available to support learners during assessment
+- **Unlock system**: later units remain locked until the learner reaches the required threshold in the previous unit
+- **Bonus challenges**: stronger performance enables advanced challenge messaging and harder question emphasis
+
+## Project Structure
+
+<details>
+<summary>Folder tree</summary>
+
+```text
+XPlore-JS/
+├── client/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── ProgressCard.jsx
+│   │   │   ├── TopNav.jsx
+│   │   │   └── UnitCard.jsx
+│   │   ├── pages/
+│   │   │   ├── Dashboard.jsx
+│   │   │   ├── Login.jsx
+│   │   │   ├── Quiz.jsx
+│   │   │   ├── Register.jsx
+│   │   │   ├── ReviewQuiz.jsx
+│   │   │   └── UnitDetails.jsx
+│   │   ├── api.js
+│   │   ├── App.jsx
+│   │   ├── auth.js
+│   │   ├── main.jsx
+│   │   └── styles.css
+│   ├── package.json
+│   └── vite.config.js
+├── db/
+│   ├── init.sql
+│   ├── pool.js
+│   ├── seed.sql
+│   └── update_content.sql
+├── middleware/
+│   └── auth.js
+├── routes/
+│   ├── auth.js
+│   ├── dashboard.js
+│   ├── learning.js
+│   ├── progress.js
+│   └── units.js
+├── .env
+├── .gitignore
+├── PROJECT_OVERVIEW.md
+├── README.md
+├── design.md
+├── package.json
+└── server.js
 ```
 
-4. Initialize schema and seed data.
+</details>
 
-In `PowerShell`:
+## Future Improvements
 
-```powershell
-psql $env:DATABASE_URL -f db/init.sql
-psql $env:DATABASE_URL -f db/seed.sql
-```
+Planned or natural next-step enhancements for the platform include:
 
-In `cmd`:
+- Instructor or admin dashboard
+- Richer media content with real lesson images and videos
+- LLM-based tutor or guided explanation assistant
+- More advanced analytics and longitudinal learner reports
 
-```bat
-psql "%DATABASE_URL%" -f db\init.sql
-psql "%DATABASE_URL%" -f db\seed.sql
-```
+## Author
 
-If your shell does not already have `DATABASE_URL` loaded from `.env`, set it manually first or pass explicit `-h/-U/-d` connection values.
-
-## Run
-
-Backend:
-
-```powershell
-npm run dev
-```
-
-Frontend:
-
-```powershell
-npm run client
-```
-
-Frontend default URL:
-
-- `http://localhost:5173`
-
-Backend default URL:
-
-- `http://localhost:4000`
-
-## Verification Checklist
-
-- Register a new user
-- Login with the created user
-- Open Unit 1
-- Confirm later locked units show a friendly lock message
-- Start a unit visit, remain on the lesson briefly, then leave
-- Submit a unit quiz
-- Open the review quiz
-- Check dashboard statistics and recommendations
-- Check weak topics and frequent mistakes after wrong answers
-
-## Scripts
-
-- `npm start`: start backend server
-- `npm run dev`: start backend with nodemon
-- `npm run client`: start Vite frontend
-- `npm run install-all`: install backend and frontend dependencies
-- `npm run build --prefix client`: production frontend build
-
-## Notes
-
-- `db/init.sql` must run before `db/seed.sql`
-- Do not run schema and seed in parallel
-- The frontend build output under `client/dist/` is generated and ignored
+**Angelo Bordeianu**
