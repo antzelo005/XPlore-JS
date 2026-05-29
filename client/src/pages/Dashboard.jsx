@@ -6,11 +6,11 @@ import UnitCard from '../components/UnitCard';
 import ProgressCard from '../components/ProgressCard';
 
 const DEFAULT_VISIBLE_UNITS = 4;
-const DEFAULT_VISIBLE_CHART_ROWS = 5;
+const DEFAULT_VISIBLE_CHART_ROWS = 6;
 
 function getRecommendationAction(rec) {
   if (!rec) return null;
-  if (rec.type === 'review-quiz' || rec.type === 'review-quiz-retry') {
+  if (rec.type === 'review-quiz') {
     return { label: 'Open review quiz', path: '/review-quiz' };
   }
   if (rec.unitId) {
@@ -23,7 +23,7 @@ function getPrimaryAction(units) {
   const unlockedUnpassed = units.find((unit) => unit.unlocked && !unit.passed);
   if (unlockedUnpassed) {
     return {
-      label: unlockedUnpassed.attempts > 0 ? 'Continue Unit' : 'Start Unit',
+      label: unlockedUnpassed.total_attempts > 0 ? 'Continue Unit' : 'Start Unit',
       path: `/units/${unlockedUnpassed.id}`
     };
   }
@@ -95,6 +95,8 @@ export default function Dashboard() {
   const visibleChartRows = showFullChart ? chartRows : chartRows.slice(0, DEFAULT_VISIBLE_CHART_ROWS);
   const hiddenChartCount = Math.max(chartRows.length - DEFAULT_VISIBLE_CHART_ROWS, 0);
   const recommendations = dashboard?.recommendations || [];
+  const weakTopics = dashboard?.weakTopics || [];
+  const frequentMistakes = dashboard?.frequentMistakes || [];
 
   return (
     <div>
@@ -106,8 +108,11 @@ export default function Dashboard() {
             <p>
               Score: {resultNotice.score}/{resultNotice.maxScore} ({resultNotice.percent}%)
               {resultNotice.unitTitle ? ` in ${resultNotice.unitTitle}` : ''}.
-              {resultNotice.passed ? ' Keep going.' : ' Retry after reviewing the material.'}
             </p>
+            {resultNotice.recommendationReason && <p className="result-banner-reason">{resultNotice.recommendationReason}</p>}
+            {resultNotice.weakTopics?.length > 0 && (
+              <p className="result-banner-reason">Weak topics: {resultNotice.weakTopics.join(', ')}</p>
+            )}
           </div>
           <button className="result-banner-close" type="button" onClick={() => setResultNotice(null)}>
             Dismiss
@@ -118,7 +123,7 @@ export default function Dashboard() {
       <div className="page-card hero-panel">
         <p className="hero-eyebrow">Welcome, {user?.name || 'student'}!</p>
         <h1 className="hero-title">JavaScript Learning Dashboard</h1>
-        <p className="hero-copy">Track progress, focus on the next useful step, and build momentum without clutter.</p>
+        <p className="hero-copy">Track progress, inspect weak topics, and follow adaptive recommendations based on your own activity.</p>
         {primaryAction && (
           <div className="hero-actions">
             <button className="primary" type="button" onClick={() => navigate(primaryAction.path)}>
@@ -145,7 +150,7 @@ export default function Dashboard() {
         <div className="recommendation-drawer-panel" id="recommendation-drawer-panel">
           <div className="recommendation-drawer-header">
             <div>
-              <p className="workspace-kicker">Quick access</p>
+              <p className="workspace-kicker">Adaptive guidance</p>
               <h3>Recommendations</h3>
             </div>
             <button
@@ -167,6 +172,7 @@ export default function Dashboard() {
                       <p className="recommendation-label">Recommended next step</p>
                       <h3>{rec.title}</h3>
                       <p>{rec.message}</p>
+                      {rec.reason && <p className="recommendation-reason">{rec.reason}</p>}
                     </div>
                     {action && (
                       <button className="secondary" type="button" onClick={() => navigate(action.path)}>
@@ -194,15 +200,21 @@ export default function Dashboard() {
             <ProgressCard title="Progress rate" value={`${dashboard?.summary.completionRate || 0}%`} description="Overall completion percentage." />
           </div>
 
+          <div className="grid-3" style={{ marginTop: '1.25rem' }}>
+            <ProgressCard title="Total attempts" value={dashboard?.summary.totalAttempts || 0} description="Submitted quiz attempts across all units." />
+            <ProgressCard title="Learning time" value={dashboard?.summary.totalLearningTimeLabel || '0m'} description="Tracked reading and lesson time across visits." />
+            <ProgressCard title="Unit visits" value={dashboard?.summary.totalVisits || 0} description="Tracked lesson openings and returns." />
+          </div>
+
           <div className="page-card progress-chart-panel" style={{ marginTop: '1.5rem' }}>
             <div className="section-heading">
               <div>
                 <h3>Progress by unit</h3>
-                <p>See which units are already strong and which ones still need another pass.</p>
+                <p>Compare best score, average score, attempts, and time spent per lesson.</p>
               </div>
               <div className="chart-legend" aria-hidden="true">
-                <span><i className="legend-swatch passed"></i>Passed</span>
-                <span><i className="legend-swatch active"></i>Unlocked</span>
+                <span><i className="legend-swatch passed"></i>Best score</span>
+                <span><i className="legend-swatch active"></i>Average score</span>
                 <span><i className="legend-swatch locked"></i>Locked</span>
               </div>
             </div>
@@ -212,18 +224,22 @@ export default function Dashboard() {
                   const barClass = row.passed ? 'passed' : row.unlocked ? 'active' : 'locked';
 
                   return (
-                    <div key={row.id} className="progress-chart-row">
+                    <div key={row.id} className="progress-chart-row progress-chart-row-rich">
                       <div className="progress-chart-meta">
                         <strong>{row.title}</strong>
-                        <span>
-                          {row.attempts > 0 ? `${row.best_score}% best score` : row.unlocked ? 'Ready to start' : 'Locked'}
-                        </span>
+                        <span>{row.total_attempts} attempts | {Math.round(row.learning_time_seconds / 60)}m spent</span>
                       </div>
-                      <div className="progress-chart-track" role="img" aria-label={`${row.title}: ${row.best_score}% best score`}>
-                        <div className={`progress-chart-fill ${barClass}`} style={{ width: `${row.best_score}%` }}></div>
+                      <div className="progress-chart-track-group">
+                        <div className="progress-chart-track" role="img" aria-label={`${row.title}: ${row.best_score}% best score`}>
+                          <div className={`progress-chart-fill ${barClass}`} style={{ width: `${row.best_score}%` }}></div>
+                        </div>
+                        <div className="progress-chart-track average">
+                          <div className="progress-chart-fill average-fill" style={{ width: `${row.average_score}%` }}></div>
+                        </div>
                       </div>
                       <div className="progress-chart-value">
-                        <span>{row.best_score}%</span>
+                        <span>Best {row.best_score}%</span>
+                        <span>Avg {row.average_score}%</span>
                       </div>
                     </div>
                   );
@@ -243,6 +259,59 @@ export default function Dashboard() {
                 </button>
               </div>
             )}
+          </div>
+
+          <div className="grid-2" style={{ marginTop: '1.5rem' }}>
+            <div className="page-card">
+              <div className="section-heading compact">
+                <div>
+                  <h3>Weak topics</h3>
+                  <p>Topics where your answers show lower accuracy.</p>
+                </div>
+              </div>
+              {weakTopics.length ? (
+                <div className="insight-list">
+                  {weakTopics.map((topic) => (
+                    <div key={`${topic.unit_id}-${topic.topic}`} className="insight-card">
+                      <div className="insight-card-header">
+                        <strong>{topic.topic}</strong>
+                        <span>{topic.accuracy}% accuracy</span>
+                      </div>
+                      <div className="mini-bar-track">
+                        <div className="mini-bar-fill" style={{ width: `${topic.accuracy}%` }}></div>
+                      </div>
+                      <p>{topic.reason}</p>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="chart-empty">Weak-topic analysis will appear after you answer a few quiz questions.</p>
+              )}
+            </div>
+
+            <div className="page-card">
+              <div className="section-heading compact">
+                <div>
+                  <h3>Frequent mistakes</h3>
+                  <p>Questions that have produced the most incorrect answers.</p>
+                </div>
+              </div>
+              {frequentMistakes.length ? (
+                <div className="insight-list">
+                  {frequentMistakes.map((item) => (
+                    <div key={item.questionId} className="insight-card">
+                      <div className="insight-card-header">
+                        <strong>{item.topic}</strong>
+                        <span>{item.misses} misses</span>
+                      </div>
+                      <p>{item.question}</p>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="chart-empty">Frequent mistakes will appear after multiple attempts reveal a pattern.</p>
+              )}
+            </div>
           </div>
         </>
       )}
@@ -271,7 +340,6 @@ export default function Dashboard() {
           )}
         </div>
       )}
-
     </div>
   );
 }

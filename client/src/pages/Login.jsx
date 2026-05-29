@@ -39,8 +39,8 @@ export default function Login() {
 
         <div className="auth-feature-list">
           <div className="auth-feature-card">
-            <strong>10 guided units</strong>
-            <span>From fundamentals to DOM and async basics.</span>
+            <strong>6 guided units</strong>
+            <span>From fundamentals to DOM and async workflows.</span>
           </div>
           <div className="auth-feature-card">
             <strong>Instant quiz feedback</strong>

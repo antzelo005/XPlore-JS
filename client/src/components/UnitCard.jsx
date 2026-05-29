@@ -22,11 +22,19 @@ export default function UnitCard({ unit }) {
       </div>
 
       <div className="unit-card-footer">
-        <small>Best score: {unit.best_score}%</small>
+        <small>
+          Best score: {unit.best_score}% | Avg: {unit.average_score}% | Attempts: {unit.total_attempts}
+        </small>
         <div className="unit-card-actions">
-          <Link to={`/units/${unit.id}`}>
-            <button className="primary">{actionLabel}</button>
-          </Link>
+          {unit.unlocked ? (
+            <Link to={`/units/${unit.id}`}>
+              <button className="primary">{actionLabel}</button>
+            </Link>
+          ) : (
+            <button className="primary" type="button" disabled title="Complete the previous unit to unlock this lesson.">
+              Locked lesson
+            </button>
+          )}
           {unit.unlocked ? (
             <Link to={`/units/${unit.id}/quiz`}>
               <button className="unit-quiz-link">Quiz</button>
@@ -36,6 +44,9 @@ export default function UnitCard({ unit }) {
           )}
         </div>
       </div>
+      {!unit.unlocked && (
+        <p className="unit-lock-message">Complete the previous unit to unlock this lesson.</p>
+      )}
     </div>
   );
 }

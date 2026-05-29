@@ -315,6 +315,105 @@ nav.top-nav .menu {
   overflow-x: auto;
 }
 
+.unit-copy {
+  line-height: 1.75;
+  color: #334155;
+}
+
+.unit-details-layout {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.unit-hero-card {
+  overflow: hidden;
+}
+
+.unit-hero-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.unit-meta-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  align-items: flex-end;
+}
+
+.unit-meta-pill {
+  display: inline-flex;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: var(--primary-deep);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.unit-media-strip {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.unit-media-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.8rem 1rem;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: var(--primary-deep);
+  font-weight: 700;
+}
+
+.unit-content-grid,
+.unit-support-grid {
+  align-items: start;
+}
+
+.unit-rich-card {
+  height: 100%;
+}
+
+.unit-bullet-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: #334155;
+  line-height: 1.7;
+}
+
+.extra-example-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.extra-example-card {
+  border-radius: 16px;
+  padding: 1rem;
+  background: #f8fbff;
+  border: 1px solid #dbeafe;
+}
+
+.extra-example-card h4 {
+  margin-top: 0;
+}
+
+.unit-action-row,
+.lock-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.lock-panel {
+  max-width: 720px;
+}
+
 .question-row {
   border-top: 1px solid #e2e8f0;
   padding-top: 1rem;
@@ -334,6 +433,54 @@ nav.top-nav .menu {
 .option-button.selected {
   border-color: var(--primary);
   background: var(--primary-soft);
+}
+
+.question-heading-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.question-topic {
+  margin: 0.25rem 0 0.6rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.hint-box {
+  margin-top: 0.85rem;
+  padding: 0.9rem 1rem;
+  border-radius: 16px;
+  background: #f8fbff;
+  border: 1px solid #dbeafe;
+}
+
+.hint-toggle {
+  padding: 0.7rem 1rem;
+}
+
+.hint-copy {
+  margin: 0.85rem 0 0;
+  color: #334155;
+  line-height: 1.6;
+}
+
+.adaptive-banner {
+  margin: 0.85rem 0 0;
+  padding: 0.9rem 1rem;
+  border-radius: 16px;
+  font-weight: 600;
+}
+
+.adaptive-banner.review {
+  background: #eff6ff;
+  color: var(--primary-deep);
+}
+
+.adaptive-banner.strong {
+  background: #ecfdf5;
+  color: #166534;
 }
 
 .question-result.correct { color: var(--success); }
@@ -593,6 +740,12 @@ nav.top-nav .menu {
   line-height: 1.65;
 }
 
+.recommendation-reason,
+.result-banner-reason {
+  margin-top: 0.65rem;
+  color: #334155;
+}
+
 .dashboard-columns {
   align-items: start;
 }
@@ -674,6 +827,16 @@ nav.top-nav .menu {
   overflow: hidden;
 }
 
+.progress-chart-track.average {
+  height: 10px;
+  background: #dbeafe;
+}
+
+.progress-chart-track-group {
+  display: grid;
+  gap: 0.45rem;
+}
+
 .progress-chart-fill {
   height: 100%;
   min-width: 10px;
@@ -690,6 +853,10 @@ nav.top-nav .menu {
 
 .progress-chart-fill.locked {
   background: linear-gradient(135deg, #94a3b8 0%, #cbd5e1 100%);
+}
+
+.average-fill {
+  background: linear-gradient(135deg, #60a5fa 0%, #93c5fd 100%);
 }
 
 .progress-chart-value {
@@ -735,6 +902,53 @@ nav.top-nav .menu {
 .chart-empty {
   margin: 0;
   color: var(--muted);
+}
+
+.insight-list {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.insight-card {
+  padding: 1rem;
+  border-radius: 16px;
+  background: #f8fbff;
+  border: 1px solid #dbeafe;
+}
+
+.insight-card-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 0.55rem;
+}
+
+.insight-card p {
+  margin: 0;
+  color: #475569;
+  line-height: 1.6;
+}
+
+.mini-bar-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: #dbeafe;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+}
+
+.mini-bar-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #2563eb 0%, #60a5fa 100%);
+}
+
+.unit-lock-message {
+  margin: 0.85rem 0 0;
+  color: var(--danger);
+  font-size: 0.95rem;
 }
 
 .sticky-sidebar {
@@ -986,6 +1200,21 @@ footer {
 
   .section-heading,
   .progress-chart-row {
+    grid-template-columns: 1fr;
+  }
+
+  .unit-hero-header,
+  .question-heading-row,
+  .insight-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .unit-meta-stack {
+    align-items: flex-start;
+  }
+
+  .extra-example-grid {
     grid-template-columns: 1fr;
   }
 
